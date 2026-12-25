@@ -1,7 +1,7 @@
 {
   "id": "show-hidden-entries",
   "name": "Show Hidden Entries",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "1.12.7",
   "description": "「.」で始まるフォルダと、指定した名前のファイルを、ファイル一覧に表示する。自作。",
   "author": "takechi-labs",

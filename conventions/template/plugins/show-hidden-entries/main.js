@@ -301,7 +301,7 @@ class SettingsTab extends PluginSettingTab {
     containerEl.empty();
     new Setting(containerEl)
       .setName('一覧に出すファイルの名前')
-      .setDesc('1行に1つ書く。「*」も使える（例：*.json）。クリックすると既定のアプリで開くので、開くと実行される種類（*.bat など）は書かない。隠しフォルダは、ここに書かなくても出る。')
+      .setDesc('1行に1つ書く。「*」も使える（例：*.json）。クリックすると、OS の既定のアプリで開く。隠しフォルダは、ここに書かなくても出る。')
       .addTextArea((t) => {
         t.setPlaceholder('.env').setValue(this.plugin.settings.files.join('\n'));
         t.inputEl.rows = 8;
