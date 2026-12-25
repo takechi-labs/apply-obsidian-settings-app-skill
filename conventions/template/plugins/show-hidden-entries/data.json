@@ -18,7 +18,6 @@
     "*.html",
     "*.docx",
     "*.xlsx",
-    "*.pptx",
-    "*.zip"
+    "*.pptx"
   ]
 }
