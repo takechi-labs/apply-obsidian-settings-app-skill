@@ -1,0 +1,18 @@
+/* ファイル一覧で .md の拡張子を表示する。長い名前が「…」で切れても残り、名前の変更中は出さない */
+.nav-file-title[data-path$=".md"]:not(:has(.is-being-renamed))::after {
+  content: ".md";
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+/* 開いているファイルの上の名前にも .md を表示する。幅が狭いときは名前の方を縮め、名前の変更中は出さない */
+.workspace-leaf-content[data-type="markdown"] .view-header-title-container:not(:focus-within)::after {
+  content: ".md";
+  flex-shrink: 0;
+  margin-inline-start: calc(-1 * var(--size-4-1));
+  color: var(--text-faint);
+}
+.workspace-leaf-content[data-type="markdown"] .view-header-title-container:not(:focus-within) .view-header-title {
+  flex-shrink: 1;
+  min-width: 0;
+}
