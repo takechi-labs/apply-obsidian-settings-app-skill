@@ -15,6 +15,7 @@
     "*.tsv",
     "*.txt",
     "*.log",
+    "*.html",
     "*.docx",
     "*.xlsx",
     "*.pptx",
