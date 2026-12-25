@@ -7,11 +7,12 @@
 
 | 効くこと | ファイル |
 |---|---|
-| `.` で始まるフォルダと、指定した名前のファイルが、一覧に出る | `plugins/show-hidden-entries/` |
+| `.` で始まるフォルダと、`.env` と、一般的な拡張子（`.json`・`.toml`・`.txt`・`.docx` など）のファイルが、一覧に出る | `plugins/show-hidden-entries/` |
 | `.md` の拡張子が、一覧と、開いているファイルの上の名前に出る | `snippets/show-md-extension.css` |
-| Obsidian が開けない種類のファイルは、一覧に出ない | `app.json` の `showUnsupportedFiles` |
+| Obsidian が開けない種類のファイルは、上の行のもののほかは、一覧に出ない | `app.json` の `showUnsupportedFiles` |
 
-一覧に出すファイルの名前は、`plugins/show-hidden-entries/data.json` の `files` に書く。`*` も使える。
+一覧に出すファイルの名前は、`plugins/show-hidden-entries/data.json` の `files` に書く。拡張子は `*.json` の形で書く。
+一覧でクリックすると、OS の既定のアプリで開く。開くだけで実行されることがある `.js`・`.py`・`.sh`・`.bat`・`.cmd` は、入れない。
 
 ## 足し方
 

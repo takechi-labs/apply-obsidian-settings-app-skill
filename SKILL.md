@@ -2,11 +2,11 @@
 name: apply-obsidian-settings-app-skill
 description: "文脈: Obsidian の保管庫の設定。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.1.0"
+  skill-version: "0.2.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
-  dependencies: "github:takechi-labs/obsidian-generic-logic-skill@^0.7.0"
+  dependencies: "github:takechi-labs/obsidian-generic-logic-skill@^0.8.0"
 ---
 
 # 目的

@@ -21,6 +21,17 @@ const NEEDED = ['listRecursiveChild', 'reconcileFile', 'reconcileFileInternal', 
 // 「*」だけを、何にでも合う印として使う。大文字と小文字は区別しない。
 const toRegExp = (name) => new RegExp('^' + name.split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 'i');
 
+// 一覧の項目ごとに何度も呼ばれるので、「*.json」の形は、正規表現を使わずに拡張子で引く。
+function toMatcher(names) {
+  const exts = new Set();
+  const rest = [];
+  for (const n of names) {
+    if (/^\*\.[^.*]+$/.test(n)) exts.add(n.slice(2).toLowerCase());
+    else rest.push(toRegExp(n));
+  }
+  return (name) => exts.has(name.slice(name.lastIndexOf('.') + 1).toLowerCase()) && name.includes('.') || rest.some((re) => re.test(name));
+}
+
 const basename = (p) => p.slice(p.lastIndexOf('/') + 1);
 const dirname = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
 const join = (a, b) => (a === '' || a === '/' ? b : a + '/' + b);
@@ -37,7 +48,7 @@ function hiddenRoot(path) {
 module.exports = class ShowHiddenEntries extends Plugin {
   async onload() {
     this.settings = Object.assign({}, DEFAULTS, await this.loadData());
-    this.patterns = this.settings.files.map(toRegExp);
+    this.matches = toMatcher(this.settings.files);
     this.addSettingTab(new SettingsTab(this.app, this));
     const adapter = (this.adapter = this.app.vault.adapter);
     const missing = NEEDED.filter((k) => typeof adapter[k] !== 'function');
@@ -113,7 +124,7 @@ module.exports = class ShowHiddenEntries extends Plugin {
   }
 
   isListed(name) {
-    return this.patterns.some((re) => re.test(name));
+    return this.matches(name);
   }
 
   // 隠しフォルダの中のファイルのうち、載せるもの。
@@ -150,7 +161,7 @@ module.exports = class ShowHiddenEntries extends Plugin {
 
   async setFiles(names) {
     this.settings.files = names;
-    this.patterns = names.map(toRegExp);
+    this.matches = toMatcher(names);
     await this.saveData(this.settings);
     this.refreshExplorer();
     this.tooBig.clear();
@@ -290,7 +301,7 @@ class SettingsTab extends PluginSettingTab {
     containerEl.empty();
     new Setting(containerEl)
       .setName('一覧に出すファイルの名前')
-      .setDesc('1行に1つ書く。「*」も使える（例：.env.*）。隠しフォルダは、ここに書かなくても出る。')
+      .setDesc('1行に1つ書く。「*」も使える（例：*.json）。クリックすると既定のアプリで開くので、開くと実行される種類（*.bat など）は書かない。隠しフォルダは、ここに書かなくても出る。')
       .addTextArea((t) => {
         t.setPlaceholder('.env').setValue(this.plugin.settings.files.join('\n'));
         t.inputEl.rows = 8;
