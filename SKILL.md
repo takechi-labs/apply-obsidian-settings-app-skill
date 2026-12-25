@@ -2,11 +2,11 @@
 name: apply-obsidian-settings-app-skill
 description: "文脈: Obsidian の保管庫の設定。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.6.0"
+  skill-version: "0.7.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
-  dependencies: "github:takechi-labs/obsidian-generic-logic-skill@^0.9.0"
+  dependencies: "github:takechi-labs/obsidian-generic-logic-skill@^0.10.0"
 ---
 
 # 目的
@@ -39,7 +39,7 @@ uv run <skill-dir>/scripts/apply.py apply <保管庫のフォルダ> --overwrite
 ```
 
    - 出力は JSON で、「書いたファイル」「変えた設定」「手を付けなかったファイル」を持つ。
-2. `G1`を参照して、制限モードがオンで、オフにすると決まっていれば、オフにする。すでにオフなら、保管庫を読み込み直す。
+2. `G1`を参照して、制限モードがオンで、オフにすると決まっていれば、オフにする。すでにオフか、オンのままにするなら、保管庫を読み込み直す。開いたままの保管庫では、読み込み直すまで、当てたスニペットとプラグインが効かない。
 
 ### 1-3. 効いたかを確かめる
 

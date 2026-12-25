@@ -23,7 +23,7 @@ git clone https://github.com/takechi-labs/apply-obsidian-settings-app-skill.git 
 1. 依存するスキルを、このスキルと同じ `skills/` フォルダに並べて置き、その README の「セットアップ」のとおりに、Obsidian の CLI を有効にする。
 2. そろえたい設定を変えるなら、`conventions/template/` のファイルを直す。書き方は `conventions/template.md` にある。
 
-テンプレートのプラグイン Show Hidden Entries は、Obsidian の公開されていない内部の処理を使う。Obsidian の更新で動かなくなることがある。
+テンプレートのプラグイン（Show Hidden Entries と Default View On Open）は、Obsidian の公開されていない内部の処理を使う。Obsidian の更新で動かなくなることがある。
 
 ## 使い方
 

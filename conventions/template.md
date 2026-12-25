@@ -10,6 +10,7 @@
 | `.` で始まるフォルダと、`.env` と、設定・データ・文書・プログラムのコードの拡張子（`.json`・`.toml`・`.csv`・`.docx`・`.py`・`.ts` など）のファイルが、一覧に出る | `plugins/show-hidden-entries/` |
 | `.md` の拡張子が、一覧と、開いているファイルの上の名前に出る | `snippets/show-md-extension.css` |
 | Obsidian が開けない種類のファイルは、上の行のもののほかは、一覧に出ない | `app.json` の `showUnsupportedFiles` |
+| ノートは、別のノートを開くたびに閲覧モードで開く。新しく作ったノートと、中身が空のノートは、編集モードで開く | `app.json` の `defaultViewMode` と `plugins/default-view-on-open/` |
 
 一覧に出すファイルの名前は、`plugins/show-hidden-entries/data.json` の `files` に書く。拡張子は `*.json` の形で書く。
 `.env` のほかは、拡張子の無い名前（`LICENSE`・`.gitignore` など）を入れない。

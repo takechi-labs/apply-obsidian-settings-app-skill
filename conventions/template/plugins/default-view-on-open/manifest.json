@@ -1,0 +1,9 @@
+{
+  "id": "default-view-on-open",
+  "name": "Default View On Open",
+  "version": "0.1.0",
+  "minAppVersion": "1.12.7",
+  "description": "別のファイルを開くたびに、設定の「新しいタブのデフォルトのビュー」で開く。新しく作ったノートは編集モードのまま。自作。",
+  "author": "takechi-labs",
+  "isDesktopOnly": true
+}
