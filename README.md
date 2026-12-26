@@ -25,6 +25,8 @@ git clone https://github.com/takechi-labs/apply-obsidian-settings-app-skill.git 
 
 テンプレートのプラグイン（Show Hidden Entries と Default View On Open）は、Obsidian の公開されていない内部の処理を使う。Obsidian の更新で動かなくなることがある。
 
+Git で管理している保管庫には、コミュニティプラグインの [Git](https://github.com/Vinzent03/obsidian-git) もストアから入れる。PC に入っている Git を動かし、保管庫を開くたびに pull する。
+
 ## 使い方
 
 スキル名だけを指定して呼ぶ。指名しないと、このスキルは読み込まれない。Codex では、`/` を `$` に替えて指名する。

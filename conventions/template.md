@@ -11,6 +11,7 @@
 | `.md` の拡張子が、一覧と、開いているファイルの上の名前に出る | `snippets/show-md-extension.css` |
 | Obsidian が開けない種類のファイルは、上の行のもののほかは、一覧に出ない | `app.json` の `showUnsupportedFiles` |
 | ノートは、別のノートを開くたびに閲覧モードで開く。新しく作ったノートと、中身が空のノートは、編集モードで開く | `app.json` の `defaultViewMode` と `plugins/default-view-on-open/` |
+| Git で管理している保管庫で、開いたときに最新を pull する。サブモジュールも最新にする。自動の commit と push はしない | `plugins/obsidian-git/`（本体はストアから入れる） |
 
 一覧に出すファイルの名前は、`plugins/show-hidden-entries/data.json` の `files` に書く。拡張子は `*.json` の形で書く。
 `.env` のほかは、拡張子の無い名前（`LICENSE`・`.gitignore` など）を入れない。
@@ -22,6 +23,7 @@
 |---|---|
 | 設定の値 | `app.json`・`appearance.json` に、そろえたい項目だけを書く |
 | CSS スニペット | `snippets/` に置き、`appearance.json` の `enabledCssSnippets` に、`.css` を除いた名前を足す |
-| プラグイン | `plugins/<id>/` に置き、`community-plugins.json` に `<id>` を足す。中身を変えたら、`manifest.json` の `version` を上げる |
+| 自作のプラグイン | `plugins/<id>/` に置き、`community-plugins.json` に `<id>` を足す。中身を変えたら、`manifest.json` の `version` を上げる |
+| ストアのプラグイン | 本体は置かない。そろえたい設定だけを `plugins/<id>/data.json` に書き、`community-plugins.json` に `<id>` を足す |
 
 `workspace.json` のような、開いている画面の状態のファイルは、入れない。

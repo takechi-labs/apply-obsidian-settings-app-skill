@@ -19,6 +19,9 @@ from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "conventions" / "template"
 CONFIG_DIR = ".obsidian"
+PLUGIN_LIST = "community-plugins.json"
+# Git で管理していない保管庫に入れると、開くたびに警告を出すプラグイン。
+GIT_ONLY = {"obsidian-git"}
 
 
 class ApplyError(Exception):
@@ -64,11 +67,31 @@ def version(folder):
         return None
 
 
+def in_git(vault):
+    """保管庫か、その上のフォルダが Git のリポジトリか。サブモジュールの .git はファイルになる。"""
+    return any((p / ".git").exists() for p in (vault, *vault.parents))
+
+
+def wanted(name, skip):
+    """テンプレートの設定の JSON から、この保管庫に入れないプラグインを除いたもの。"""
+    data = read_json(TEMPLATE / name)
+    return [v for v in data if v not in skip] if name == PLUGIN_LIST else data
+
+
 def plan(vault):
     vault = Path(vault).expanduser().resolve()
     if not vault.is_dir():
         raise ApplyError(f"フォルダが無い: {vault}")
     config = vault / CONFIG_DIR
+    not_git = set() if in_git(vault) else GIT_ONLY
+    # 本体がテンプレートに無く、保管庫にもまだ無いもの。ストアからの導入は、先に置いた
+    # data.json を消すので、本体が入るまで、設定も有効の一覧も書かない。
+    from_store = [
+        v
+        for v in wanted(PLUGIN_LIST, not_git)
+        if not any((r / "plugins" / v / "manifest.json").exists() for r in (TEMPLATE, config))
+    ]
+    skip = not_git | set(from_store)
     result = {
         "保管庫": str(vault),
         "設定フォルダがある": config.is_dir(),
@@ -76,13 +99,17 @@ def plan(vault):
         "新しい版にするファイル": [],
         "テンプレートと違うファイル": [],
         "変える設定": [],
+        "ストアから入れるプラグイン": from_store,
+        "Gitの管理でないので入れないプラグイン": sorted(not_git),
     }
     for src in sorted(p for p in TEMPLATE.rglob("*") if p.is_file()):
         rel = src.relative_to(TEMPLATE)
         dst = config / rel
         name = rel.as_posix()
+        if rel.parts[0] == "plugins" and rel.parts[1] in skip:
+            continue
         if len(rel.parts) == 1 or name.endswith("/data.json"):
-            now, want = read_json(dst), read_json(src)
+            now, want = read_json(dst), wanted(name, skip)
             after = merge(now, want)
             if after == now:
                 continue
@@ -115,6 +142,7 @@ def apply(vault, overwrite=()):
         raise ApplyError(f"「テンプレートと違うファイル」に無い: {unknown}")
     config = Path(todo["保管庫"]) / CONFIG_DIR
     done = todo["足すファイル"] + todo["新しい版にするファイル"] + sorted(set(overwrite))
+    skip = todo["ストアから入れるプラグイン"] + todo["Gitの管理でないので入れないプラグイン"]
     # 有効の一覧より先に本体を置く。逆だと、無いプラグインを読みに行く間ができる。
     for name in done:
         dst = config / name
@@ -123,13 +151,15 @@ def apply(vault, overwrite=()):
     for name in dict.fromkeys(c["ファイル"] for c in todo["変える設定"]):
         dst = config / name
         dst.parent.mkdir(parents=True, exist_ok=True)
-        after = merge(read_json(dst), read_json(TEMPLATE / name))
+        after = merge(read_json(dst), wanted(name, skip))
         dst.write_text(json.dumps(after, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     return {
         "保管庫": todo["保管庫"],
         "書いたファイル": done,
         "変えた設定": todo["変える設定"],
         "手を付けなかったファイル": sorted(set(todo["テンプレートと違うファイル"]) - set(overwrite)),
+        "ストアから入れるプラグイン": todo["ストアから入れるプラグイン"],
+        "Gitの管理でないので入れないプラグイン": todo["Gitの管理でないので入れないプラグイン"],
     }
 
 

@@ -1,0 +1,6 @@
+{
+  "autoPullOnBoot": true,
+  "updateSubmodules": true,
+  "autoSaveInterval": 0,
+  "autoPushInterval": 0
+}
