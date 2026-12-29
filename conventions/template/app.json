@@ -1,4 +1,7 @@
 {
   "showUnsupportedFiles": false,
-  "defaultViewMode": "preview"
+  "defaultViewMode": "preview",
+  "attachmentFolderPath": "./file",
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": true
 }

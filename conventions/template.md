@@ -10,6 +10,8 @@
 | `.` で始まるフォルダと、`.env` と、設定・データ・文書・プログラムのコードの拡張子（`.json`・`.toml`・`.csv`・`.docx`・`.py`・`.ts` など）のファイルが、一覧に出る | `plugins/show-hidden-entries/` |
 | `.md` の拡張子が、一覧と、開いているファイルの上の名前に出る | `snippets/show-md-extension.css` |
 | Obsidian が開けない種類のファイルは、上の行のもののほかは、一覧に出ない | `app.json` の `showUnsupportedFiles` |
+| 貼り付けた画像や資料が、ノートと同じ階層の `file/` に入る | `app.json` の `attachmentFolderPath` |
+| ノートへのリンクと、画像の埋め込みが、標準の Markdown の記法（`[文字](パス)`・`![](パス)`）と、ノートからの相対パスで書かれる。すでに書いてあるリンクは変わらない | `app.json` の `useMarkdownLinks` と `newLinkFormat` |
 | ノートは、別のノートを開くたびに閲覧モードで開く。新しく作ったノートと、中身が空のノートは、編集モードで開く | `app.json` の `defaultViewMode` と `plugins/default-view-on-open/` |
 | Git で管理している保管庫で、開いたときに最新を pull する。サブモジュールも最新にする。自動の commit と push はしない | `plugins/obsidian-git/`（本体はストアから入れる） |
 
