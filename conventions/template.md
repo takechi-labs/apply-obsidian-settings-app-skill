@@ -14,6 +14,7 @@
 | ノートへのリンクと、画像の埋め込みが、標準の Markdown の記法（`[文字](パス)`・`![](パス)`）と、ノートからの相対パスで書かれる。すでに書いてあるリンクは変わらない | `app.json` の `useMarkdownLinks` と `newLinkFormat` |
 | ノートは、別のノートを開くたびに閲覧モードで開く。新しく作ったノートと、中身が空のノートは、編集モードで開く | `app.json` の `defaultViewMode` と `plugins/default-view-on-open/` |
 | Git で管理している保管庫で、開いたときに最新を pull する。サブモジュールも最新にする。自動の commit と push はしない | `plugins/obsidian-git/`（本体はストアから入れる） |
+| Ctrl＋←でファイルエクスプローラを表示し、Ctrl＋→でアウトラインペインを表示する | `hotkeys.json` |
 
 一覧に出すファイルの名前は、`plugins/show-hidden-entries/data.json` の `files` に書く。拡張子は `*.json` の形で書く。
 `.env` のほかは、拡張子の無い名前（`LICENSE`・`.gitignore` など）を入れない。
